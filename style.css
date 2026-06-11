@@ -1,0 +1,481 @@
+:root {
+    /* Fluid Theme Tokens - Optimized Dark Base Default */
+    --bg-app: #090a0f;
+    --bg-card: #121420;
+    --bg-card-light: #1c1f35;
+    --text-main: #f4f5f6;
+    --text-muted: #8a8f9f;
+    --primary: #4f46e5;
+    --primary-glow: rgba(79, 70, 229, 0.15);
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.12);
+    --border-color: rgba(255, 255, 255, 0.05);
+    --radius-premium: 20px;
+    --radius-sm: 10px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-mode {
+    --bg-app: #f6f8fa;
+    --bg-card: #ffffff;
+    --bg-card-light: #f1f3f5;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --primary: #4f46e5;
+    --primary-glow: rgba(79, 70, 229, 0.08);
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.08);
+    --border-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Base Optimization Core resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sticky High-End App Header */
+.app-header {
+    background: linear-gradient(180deg, var(--bg-app) 70%, rgba(9,10,15,0) 100%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 20px 16px 10px 16px;
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.date-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+.app-logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.app-logo .dot {
+    color: var(--primary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.streak-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fire-icon {
+    color: #f97316;
+}
+
+/* Premium 7-Day Friday to Thursday Wheel Slider Grid Layout */
+.weekly-nav {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    background: var(--bg-card);
+    padding: 6px;
+    border-radius: var(--radius-premium);
+    border: 1px solid var(--border-color);
+}
+
+.day-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.day-node .day-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.day-node .day-status-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+}
+
+.day-node.active {
+    background: var(--primary);
+}
+
+.day-node.active .day-name {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.day-node.active .day-status-dot {
+    background: #ffffff;
+}
+
+.day-node.complete:not(.active) .day-status-dot {
+    background: var(--success);
+}
+
+/* Primary View Workspace Areas */
+.main-content {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Hero Analytics Performance Banner Component Layout */
+.performance-hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-premium);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.progress-ring-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.progress-ring__circle {
+    transition: stroke-dashoffset 0.35s;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.score-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.score-value {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.score-max {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.performance-meta {
+    flex: 1;
+}
+
+.rating-badge {
+    background: var(--primary-glow);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 8px;
+    transition: var(--transition-smooth);
+}
+
+.rating-badge.excellent {
+    background: var(--success-glow);
+    color: var(--success);
+}
+
+.motivational-msg {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* Horizontal Metric Grid Row Cards */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metric-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-value {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.metric-unit {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Routine Task Group Block System Elements */
+.routine-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.section-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.task-info-side {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+}
+
+/* High-End Checkbox Matrix Replacement Design Elements */
+.checkbox-box {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--text-muted);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    transition: var(--transition-smooth);
+    flex-shrink: 0;
+}
+
+.checkbox-box svg {
+    width: 14px;
+    height: 14px;
+    color: #ffffff;
+    transform: scale(0);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.task-name {
+    font-size: 15px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.task-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Functional Active Card Completion states */
+.task-card.checked {
+    background: var(--success-glow);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.task-card.checked .checkbox-box {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.task-card.checked .checkbox-box svg {
+    transform: scale(1);
+}
+
+.task-card.checked .task-name {
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+/* Analytical Reporting Module Layout components */
+.analytics-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-premium);
+    padding: 20px;
+}
+
+.chart-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    height: 120px;
+    align-items: flex-end;
+    padding-top: 10px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar-track {
+    background: var(--bg-card-light);
+    width: 100%;
+    height: 80px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar-fill {
+    background: var(--primary);
+    width: 100%;
+    height: 0%;
+    position: absolute;
+    bottom: 0;
+    border-radius: 6px;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chart-day-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.card-divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 20px 0;
+}
+
+.consistency-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.analytics-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.consistency-box h4 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.badge-container {
+    display: flex;
+    gap: 6px;
+}
+
+.premium-badge {
+    background: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

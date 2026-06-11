@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pulse | Premium Progress Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-main">
+                <div>
+                    <span class="date-label" id="current-date-string">Friday</span>
+                    <h1 class="app-logo">Pulse<span class="dot">.</span></h1>
+                </div>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.22" x2="5.64" y2="17.78"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></svg>
+                    </button>
+                    <div class="streak-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="fire-icon"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"/></svg>
+                        <span id="streak-count">0</span> Day Streak
+                    </div>
+                </div>
+            </div>
+
+            <div class="weekly-nav" id="weekly-nav-grid">
+                </div>
+        </header>
+
+        <main class="main-content">
+            <section class="performance-hero">
+                <div class="score-circle-container">
+                    <div class="progress-ring-wrapper">
+                        <svg class="progress-ring" width="100" height="100">
+                            <circle class="progress-ring__background" stroke="var(--bg-card-light)" stroke-width="8" fill="transparent" r="42" cx="50" cy="50"/>
+                            <circle class="progress-ring__circle" id="hero-progress-ring" stroke="var(--primary)" stroke-width="8" fill="transparent" r="42" cx="50" cy="50"/>
+                        </svg>
+                        <div class="score-display">
+                            <span class="score-value" id="daily-score">0</span>
+                            <span class="score-max">/100</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="performance-meta">
+                    <div class="rating-badge" id="day-rating">Needs Improvement</div>
+                    <p class="motivational-msg" id="motivational-banner">Start executing your custom architecture blocks to build runtime velocity.</p>
+                </div>
+            </section>
+
+            <section class="metric-grid">
+                <div class="metric-card">
+                    <span class="metric-title">Productive Depth</span>
+                    <span class="metric-value" id="metric-hours">0.0<span class="metric-unit"> hrs</span></span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-title">Prayer Guard</span>
+                    <span class="metric-value" id="metric-prayers">0<span class="metric-unit">%</span></span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-title">Block Execution</span>
+                    <span class="metric-value" id="metric-work-blocks">0<span class="metric-unit">%</span></span>
+                </div>
+            </section>
+
+            <section class="tasks-wrapper" id="routine-tasks-container">
+                </section>
+
+            <section class="analytics-section">
+                <h3 class="section-heading">Weekly Matrix Velocity</h3>
+                <div class="analytics-card">
+                    <div class="chart-container" id="analytics-chart-bar-wrapper">
+                        </div>
+                    <hr class="card-divider">
+                    <div class="consistency-box">
+                        <div>
+                            <span class="analytics-label">Weekly Consistency Factor</span>
+                            <h4 id="weekly-consistency-score">0%</h4>
+                        </div>
+                        <div class="badge-container" id="achievement-badge-slot">
+                            </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
